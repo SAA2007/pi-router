@@ -1,6 +1,6 @@
 #!/usr/sbin/nft -f
-# /etc/nftables.conf  - NAT for wlan0 clients, force their DNS to Pi-hole, block DNS-over-TLS,
-# and keep Pi-hole (DNS, DHCP, web) unreachable from the upstream (eth0) network.
+# /etc/nftables.conf  - NAT for wlan0 clients, force plain DNS (:53) to Pi-hole, allow custom DoT (:853),
+# and keep Pi-hole (DNS, DHCP, web) unreachable from the upstream (eth0/wlan1) networks.
 table ip nek0nat
 delete table ip nek0nat
 table ip nek0nat {
@@ -24,7 +24,5 @@ table ip nek0filter {
   }
   chain forward {
     type filter hook forward priority filter; policy accept;
-    iifname "wlan0" tcp dport 853 drop
-    iifname "wlan0" udp dport 853 drop
   }
 }
